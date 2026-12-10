@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5\\}$ such that every contiguous $2\\times2$ block with entries $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=6$.",
+      "id": "array-count",
+      "lean_fragment": "abbrev HardinA235310Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)\n\ndef hardinA235310Legal {M n k : ℕ} (S : ℕ) (a : HardinA235310Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S\n\nnoncomputable def hardinA235310Count (M S n k : ℕ) : ℕ :=\n  Nat.card {a : HardinA235310Grid M n k // hardinA235310Legal S a}\n\ndef wishpool_target_prop : Prop :=\n  let T (n k : ℕ) : ℤ := (hardinA235310Count 5 6 n k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both indices start at $1$, so the first left-hand index is $15$ in each direction. The fixed index may be $1$. Arrays are counted by their entries in their indexed positions, and the signed recurrence is evaluated over the integers.",
+      "id": "positive-index-window",
+      "lean_fragment": "  let T (n k : ℕ) : ℤ := (hardinA235310Count 5 6 n k : ℤ)\n  ∀ n k : ℕ, 0 < n → 0 < k →\n    (T (n + 14) k =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n(c_1,\\ldots,c_{14})={}&(4,25,-112,-231,1260,875,-7280,-224,\\\\\n &22736,-7980,-36288,21456,23040,-17280).\n\\end{aligned}\n$$",
+      "id": "signed-lag-coefficients",
+      "lean_fragment": "    (T (n + 14) k =\n      4 * T (n + 13) k + 25 * T (n + 12) k - 112 * T (n + 11) k\n       - 231 * T (n + 10) k + 1260 * T (n + 9) k + 875 * T (n + 8) k\n       - 7280 * T (n + 7) k - 224 * T (n + 6) k + 22736 * T (n + 5) k\n       - 7980 * T (n + 4) k - 36288 * T (n + 3) k + 21456 * T (n + 2) k\n       + 23040 * T (n + 1) k - 17280 * T n k) ∧\n    (T n (k + 14) =\n      4 * T n (k + 13) + 25 * T n (k + 12) - 112 * T n (k + 11)\n       - 231 * T n (k + 10) + 1260 * T n (k + 9) + 875 * T n (k + 8)\n       - 7280 * T n (k + 7) - 224 * T n (k + 6) + 22736 * T n (k + 5)\n       - 7980 * T n (k + 4) - 36288 * T n (k + 3) + 21456 * T n (k + 2)\n       + 23040 * T n (k + 1) - 17280 * T n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+14,k)&=\\sum_{j=1}^{14}c_j T(n+14-j,k),\\\\",
+      "id": "fixed-column-recurrence",
+      "lean_fragment": "    (T (n + 14) k =\n      4 * T (n + 13) k + 25 * T (n + 12) k - 112 * T (n + 11) k\n       - 231 * T (n + 10) k + 1260 * T (n + 9) k + 875 * T (n + 8) k\n       - 7280 * T (n + 7) k - 224 * T (n + 6) k + 22736 * T (n + 5) k\n       - 7980 * T (n + 4) k - 36288 * T (n + 3) k + 21456 * T (n + 2) k\n       + 23040 * T (n + 1) k - 17280 * T n k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k+14)&=\\sum_{j=1}^{14}c_j T(n,k+14-j).",
+      "id": "fixed-row-recurrence",
+      "lean_fragment": "    (T n (k + 14) =\n      4 * T n (k + 13) + 25 * T n (k + 12) - 112 * T n (k + 11)\n       - 231 * T n (k + 10) + 1260 * T n (k + 9) + 875 * T n (k + 8)\n       - 7280 * T n (k + 7) - 224 * T n (k + 6) + 22736 * T n (k + 5)\n       - 7980 * T n (k + 4) - 36288 * T n (k + 3) + 21456 * T n (k + 2)\n       + 23040 * T n (k + 1) - 17280 * T n k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35db8514261cf665df440b0f61b069f97be7b9e3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition counts literal indexed arrays at alphabet maximum 5 and stress 6. It states both integer recurrence identities at every positive index pair.",
+      "credit": "R. H. Hardin posed the common recurrence in OEIS A235310 and supplied the signed vector for column 2 in A235304. TrureTuring Theorem 1.2 gives the formal proof of the two identities.",
+      "motivation": "One signed recurrence determines every row and column of the constant-stress table from its first fourteen entries.",
+      "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5\\}$ such that every contiguous $2\\times2$ block with entries $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=6$.\n\nWrite the lag coefficients as\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{14})={}&(4,25,-112,-231,1260,875,-7280,-224,\\\\\n &22736,-7980,-36288,21456,23040,-17280).\n\\end{aligned}\n$$\n\nProve that both identities hold for every pair of positive integers $n,k$.\n\n$$\n\\begin{aligned}\nT(n+14,k)&=\\sum_{j=1}^{14}c_j T(n+14-j,k),\\\\\nT(n,k+14)&=\\sum_{j=1}^{14}c_j T(n,k+14-j).\n\\end{aligned}\n$$",
+      "title": "Hardin’s conjecture on the common order-14 recurrence for OEIS A235310"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题逐一计数字母表为 0 至 5、应力为 6 的带下标矩形数组，并对每对正下标陈述两个整数递推等式。",
+      "credit": "R. H. Hardin 在 OEIS A235310 提出行列共用递推，在 A235304 给出第 2 列的带符号系数。TrureTuring 定理 1.2 给出两个恒等式的形式化证明。",
+      "motivation": "同一组带符号系数让恒应力数组计数表的每一行和每一列都能由前十四项递推出后续各项。",
+      "statement": "对正整数 $n,k$，令 $T(n,k)$ 为满足以下条件的带下标 $(n+1)\\times(k+1)$ 数组的个数。数组各项取自 $\\{0,1,2,3,4,5\\}$，且每个由相邻两行和相邻两列组成的 $2\\times2$ 小块$\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=6$。\n\n递推系数按滞后量排列如下。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{14})={}&(4,25,-112,-231,1260,875,-7280,-224,\\\\\n &22736,-7980,-36288,21456,23040,-17280).\n\\end{aligned}\n$$\n\n证明下列两个等式对每一对正整数 $n,k$ 同时成立。\n\n$$\n\\begin{aligned}\nT(n+14,k)&=\\sum_{j=1}^{14}c_j T(n+14-j,k),\\\\\nT(n,k+14)&=\\sum_{j=1}^{14}c_j T(n,k+14-j).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A235310 行列共用十四阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102116-2E8F-hardin-a235310-common-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first varying index on the left is 15, with prior varying indices 14 down to 1. The fixed index can equal 1 throughout that window.",
+    "correspondence": {
+      "conclusion": "The two equalities simultaneously advance one axis by 14 and use the fourteen preceding indices on that axis with the A235304 coefficients.",
+      "correspondence": "The slot n denotes the row index and k the column index. The short Lean name T is the integer cast of the frozen legal count, and its two expanded right sides preserve all coefficient signs and lags.",
+      "definitions": "The grid is a function on two finite coordinate sets. The count is the natural cardinality of the subtype defined by the contiguous-block condition. The legality condition uses integer diagonal sums followed by Int.natAbs, with stress 6.",
+      "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted. Every adjacent 2×2 block is checked at each pair of finite top-left coordinates.",
+      "reviewer": "site-review-Y0J0mgFzyhzp1YHCkFqiUjmxCoztMo3ndWcc1KxeKHg",
+      "scope": "The registration covers the single shared recurrence, including the first row and first column. A235310’s alphabet comparison in COMMENT and the separate order-5 first-column formula have their own source coordinates.",
+      "source_statement": "A235310 NAME defines the literal indexed counts. Its FORMULA proposes the same order-14 recurrence for all rows and columns, and A235304 %F gives its fourteen signed coefficients."
+    },
+    "dependencies": "The frozen Target imports Mathlib. Its grid, legality and count are defined locally. The upstream theorem supplies the separately prepared proof.",
+    "domains": "The base indices lie in ℕ and are positive. Array entries are in Fin 6, legal arrays form a finite subtype, and the recurrence is an equality in ℤ.",
+    "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+    "preparer": "site-publication-35db8514261cf665df440b0f61b069f97be7b9e3",
+    "reviewer": "site-review-Y0J0mgFzyhzp1YHCkFqiUjmxCoztMo3ndWcc1KxeKHg",
+    "source_sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848",
+    "target_digest": "4297beb79dc06c6396bce502a197560bd08720348557675dc981b27dd85b81eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235310 (bibkey hardin2014a235310), NAME and OFFSET 1,1, and FORMULA opening line “apparently all rows and columns satisfy the same order 14 recurrence”. A235304 FORMULA gives the signed coefficients for column 2.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the all-rows and all-columns prediction in A235310 and the signed lag coefficients for column 2 in A235304. TrureTuring’s Theorem 1.2, a235310_all_rows_and_columns, proves both identities for all positive index pairs.",
+    "revision": "35db8514261cf665df440b0f61b069f97be7b9e3",
+    "sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848"
+  },
+  "source_digest": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848",
+  "sources": {
+    "README.md": {
+      "sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA235310Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)\n\ndef hardinA235310Legal {M n k : ℕ} (S : ℕ) (a : HardinA235310Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S\n\nnoncomputable def hardinA235310Count (M S n k : ℕ) : ℕ :=\n  Nat.card {a : HardinA235310Grid M n k // hardinA235310Legal S a}\n\ndef wishpool_target_prop : Prop :=\n  let T (n k : ℕ) : ℤ := (hardinA235310Count 5 6 n k : ℤ)\n  ∀ n k : ℕ, 0 < n → 0 < k →\n    (T (n + 14) k =\n      4 * T (n + 13) k + 25 * T (n + 12) k - 112 * T (n + 11) k\n       - 231 * T (n + 10) k + 1260 * T (n + 9) k + 875 * T (n + 8) k\n       - 7280 * T (n + 7) k - 224 * T (n + 6) k + 22736 * T (n + 5) k\n       - 7980 * T (n + 4) k - 36288 * T (n + 3) k + 21456 * T (n + 2) k\n       + 23040 * T (n + 1) k - 17280 * T n k) ∧\n    (T n (k + 14) =\n      4 * T n (k + 13) + 25 * T n (k + 12) - 112 * T n (k + 11)\n       - 231 * T n (k + 10) + 1260 * T n (k + 9) + 875 * T n (k + 8)\n       - 7280 * T n (k + 7) - 224 * T n (k + 6) + 22736 * T n (k + 5)\n       - 7980 * T n (k + 4) - 36288 * T n (k + 3) + 21456 * T n (k + 2)\n       + 23040 * T n (k + 1) - 17280 * T n k)\n",
+    "state": "preparing",
+    "target_digest": "4297beb79dc06c6396bce502a197560bd08720348557675dc981b27dd85b81eb"
+  },
+  "target_id": "proposition"
+}
