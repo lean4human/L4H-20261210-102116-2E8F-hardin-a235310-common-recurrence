@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102116-2E8F-hardin-a235310-common-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5\\}$ such that every contiguous $2\\times2$ block with entries $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=6$.\n\nWrite the lag coefficients as\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{14})={}&(4,25,-112,-231,1260,875,-7280,-224,\\\\\n &22736,-7980,-36288,21456,23040,-17280).\n\\end{aligned}\n$$\n\nProve that both identities hold for every pair of positive integers $n,k$.\n\n$$\n\\begin{aligned}\nT(n+14,k)&=\\sum_{j=1}^{14}c_j T(n+14-j,k),\\\\\nT(n,k+14)&=\\sum_{j=1}^{14}c_j T(n,k+14-j).\n\\end{aligned}\n$$",
+          "title": "Hardin’s conjecture on the common order-14 recurrence for OEIS A235310",
+          "value": "One list of signed coefficients computes every row and every column from its first fourteen terms, with the same rule even when the fixed index is $1$."
+        },
+        "zh": {
+          "statement": "对正整数 $n,k$，令 $T(n,k)$ 为满足以下条件的带下标 $(n+1)\\times(k+1)$ 数组的个数。数组各项取自 $\\{0,1,2,3,4,5\\}$，且每个由相邻两行和相邻两列组成的 $2\\times2$ 小块$\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=6$。\n\n递推系数按滞后量排列如下。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{14})={}&(4,25,-112,-231,1260,875,-7280,-224,\\\\\n &22736,-7980,-36288,21456,23040,-17280).\n\\end{aligned}\n$$\n\n证明下列两个等式对每一对正整数 $n,k$ 同时成立。\n\n$$\n\\begin{aligned}\nT(n+14,k)&=\\sum_{j=1}^{14}c_j T(n+14-j,k),\\\\\nT(n,k+14)&=\\sum_{j=1}^{14}c_j T(n,k+14-j).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A235310 行列共用十四阶递推猜想",
+          "value": "同一组带符号系数使每行、每列都能由最初十四项递推出后续各项，固定下标为 $1$ 时也适用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235310 (bibkey hardin2014a235310), NAME and OFFSET 1,1, and FORMULA opening line “apparently all rows and columns satisfy the same order 14 recurrence”. A235304 FORMULA gives the signed coefficients for column 2.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the all-rows and all-columns prediction in A235310 and the signed lag coefficients for column 2 in A235304. TrureTuring’s Theorem 1.2, a235310_all_rows_and_columns, proves both identities for all positive index pairs.",
+        "revision": "35db8514261cf665df440b0f61b069f97be7b9e3",
+        "sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848"
+      },
+      "state": "preparing",
+      "target_digest": "4297beb79dc06c6396bce502a197560bd08720348557675dc981b27dd85b81eb"
+    }
+  }
 }
