@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest positive pair gives a 2×2 grid with one contiguous block. Every larger positive grid uses all adjacent pairs along both axes.",
+      "clause": "array-count",
+      "conclusion": "Int.natAbs takes the absolute value after both diagonal sums and their difference are formed in ℤ. The legal subtype feeds both recurrence equations.",
+      "definitions": "Fin (n + 1) × Fin (k + 1) gives exactly the indexed rectangle. Fin 6 gives the entries 0 through 5 and Nat.card counts the legal functions.",
+      "dependencies": "The frozen Target imports Mathlib. Its grid, legality and count are defined locally. The upstream theorem supplies the separately prepared proof.",
+      "hypotheses": "For every r : Fin n and c : Fin k the castSucc and succ coordinates pick the four entries of one contiguous block. The stress parameter is set to 6.",
+      "nonvacuity": "At n=k=1 the grid whose diagonal is 3 and whose other two entries are 0 has stress 6. This also agrees with the source table having a positive first entry.",
+      "quantifiers": "Both n and k range independently over the natural numbers with the guards 0 < n and 0 < k. The two conclusions use the same pair.",
+      "scope_and_credit": "A235310 NAME supplies the rectangle, alphabet and stress. The same local count corresponds to C 5 6 in the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first varying index on the left is 15, with prior varying indices 14 down to 1. The fixed index can equal 1 throughout that window.",
+      "clause": "positive-index-window",
+      "conclusion": "The positivity guards make the smallest left varying index 15 in either equality. Every term on the right has positive row and column indices.",
+      "definitions": "The base indices are n and k. Adding 14 to the varying base index sets the left endpoint, and the integer-valued T uses the indexed cardinalities.",
+      "dependencies": "The source table starts at the first row and column, with the FORMULA explicitly mentioning column 1. The Lean target implements the one-based window with 0 < n and 0 < k.",
+      "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted.",
+      "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+      "quantifiers": "Both n and k range independently over the natural numbers with the guards 0 < n and 0 < k. The two conclusions use the same pair.",
+      "scope_and_credit": "A235310 OFFSET and the table indexing fix the starting position. Hardin’s reference to k=1 is included in the shared recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient 4 applies at lag 1 and the nonzero coefficient −17280 applies at lag 14. The window starting on the left at 15 therefore reaches the first table entry on that axis.",
+      "clause": "signed-lag-coefficients",
+      "conclusion": "The two expansions use, in order, 4, 25, −112, −231, 1260, 875, −7280, −224, 22736, −7980, −36288, 21456, 23040 and −17280.",
+      "definitions": "The jth entry in the displayed tuple multiplies the table value whose varying index is the left index minus j. Counts in both equations are coerced to ℤ.",
+      "dependencies": "A235304 revision 7 %F lists each signed coefficient against its lag. The two Lean right-hand sides expand that list term for term over ℤ.",
+      "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted.",
+      "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+      "quantifiers": "The same fourteen coefficients apply for every positive n and k, with lag j ranging through the integers from 1 to 14 in each finite sum.",
+      "scope_and_credit": "Hardin supplies the empirical coefficients for column 2 in A235304 and proposes applying that coefficient vector to the entire table in A235310.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the left side is T(15,k), and the final lag reaches T(1,k). The fixed column may be the first column.",
+      "clause": "fixed-column-recurrence",
+      "conclusion": "T(n+14,k) equals the sum of c_j times T(n+14−j,k) for j from 1 to 14. The frozen first conjunct expands all fourteen terms.",
+      "definitions": "T is the integer cast of the literal count with alphabet 0 through 5 and stress 6. The first equation advances only the row index.",
+      "dependencies": "The coefficient row comes from A235304 for the second column. The frozen equation applies it for every positive column as proposed by A235310.",
+      "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted.",
+      "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+      "quantifiers": "For every positive k the first equality holds for all positive n. The varying index is n and the fixed column is k.",
+      "scope_and_credit": "Hardin’s A235310 NAME fixes the counting object and the FORMULA proposes the shared recurrence. TrureTuring Theorem 1.2 supplies the formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the left side is T(n,15), and the final lag reaches T(n,1). The fixed row may be the first row.",
+      "clause": "fixed-row-recurrence",
+      "conclusion": "T(n,k+14) equals the sum of c_j times T(n,k+14−j) for j from 1 to 14. The frozen second conjunct expands all fourteen terms.",
+      "definitions": "T uses the same integer count as in the column identity. The second equation advances only the column index.",
+      "dependencies": "The target explicitly requires the row equation. The fixed upstream theorem includes it as its second conjunct with the same signed coefficients.",
+      "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted.",
+      "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+      "quantifiers": "For every positive n the second equality holds for all positive k. The varying index is k and the fixed row is n.",
+      "scope_and_credit": "Hardin’s A235310 NAME fixes the counting object and the FORMULA proposes the shared recurrence. TrureTuring Theorem 1.2 supplies the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a5fb6f266513fed5079bba762c36ab9ab9a6a87bd1b7e7be50ad1d080461be1",
+  "repository": "lean4human/L4H-20261210-102116-2E8F-hardin-a235310-common-recurrence",
+  "reviewer_operation": "site-review-Y0J0mgFzyhzp1YHCkFqiUjmxCoztMo3ndWcc1KxeKHg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A235310 NAME and the table indexing fix the legal rectangles. A235310 FORMULA explicitly proposes one order-14 recurrence for all rows and columns. A235304 %F fixes its signed coefficients in lag order, and replacing the left index by the positive base plus fourteen fixes the first window. The frozen README and Target retain the count, both positivity guards, the full signed coefficient vector, and both axis equalities with fixed index one permitted. The distinct A235310 COMMENT on alphabet comparisons and the shorter first-column law have separate source locators.",
+  "source_digest": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848",
+  "target_id": "proposition"
+}

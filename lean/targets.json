@@ -24,6 +24,30 @@
           "value": "同一组带符号系数使每行、每列都能由最初十四项递推出后续各项，固定下标为 $1$ 时也适用。"
         }
       },
+      "review": {
+        "boundary_cases": "The first varying index on the left is 15, with prior varying indices 14 down to 1. The fixed index can equal 1 throughout that window.",
+        "correspondence": {
+          "conclusion": "The two equalities simultaneously advance one axis by 14 and use the fourteen preceding indices on that axis with the A235304 coefficients.",
+          "correspondence": "The slot n denotes the row index and k the column index. The short Lean name T is the integer cast of the frozen legal count, and its two expanded right sides preserve all coefficient signs and lags.",
+          "definitions": "The grid is a function on two finite coordinate sets. The count is the natural cardinality of the subtype defined by the contiguous-block condition. The legality condition uses integer diagonal sums followed by Int.natAbs, with stress 6.",
+          "hypotheses": "The table fixes the alphabet maximum at 5 and stress at 6. Apart from positivity, both base indices are unrestricted. Every adjacent 2×2 block is checked at each pair of finite top-left coordinates.",
+          "reviewer": "site-review-Y0J0mgFzyhzp1YHCkFqiUjmxCoztMo3ndWcc1KxeKHg",
+          "scope": "The registration covers the single shared recurrence, including the first row and first column. A235310’s alphabet comparison in COMMENT and the separate order-5 first-column formula have their own source coordinates.",
+          "source_statement": "A235310 NAME defines the literal indexed counts. Its FORMULA proposes the same order-14 recurrence for all rows and columns, and A235304 %F gives its fourteen signed coefficients."
+        },
+        "dependencies": "The frozen Target imports Mathlib. Its grid, legality and count are defined locally. The upstream theorem supplies the separately prepared proof.",
+        "domains": "The base indices lie in ℕ and are positive. Array entries are in Fin 6, legal arrays form a finite subtype, and the recurrence is an equality in ℤ.",
+        "evidence": {
+          "audit_sha256": "61a7b54f47f44947cc619b009f18958e55d3c8a40f85c11abd41a4beefad2833",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a5fb6f266513fed5079bba762c36ab9ab9a6a87bd1b7e7be50ad1d080461be1"
+        },
+        "nonvacuity": "The pair n=k=1 satisfies both positive-index guards and gives the first recurrence window in both directions. The source table begins with T(1,1)=70.",
+        "preparer": "site-publication-35db8514261cf665df440b0f61b069f97be7b9e3",
+        "reviewer": "site-review-Y0J0mgFzyhzp1YHCkFqiUjmxCoztMo3ndWcc1KxeKHg",
+        "source_sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848",
+        "target_digest": "4297beb79dc06c6396bce502a197560bd08720348557675dc981b27dd85b81eb"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "35db8514261cf665df440b0f61b069f97be7b9e3",
         "sha256": "7c2663d8e75dc603281475f74891c6383480c76c5bbf05d1a1a1b5f4fc5bd848"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4297beb79dc06c6396bce502a197560bd08720348557675dc981b27dd85b81eb"
     }
   }
